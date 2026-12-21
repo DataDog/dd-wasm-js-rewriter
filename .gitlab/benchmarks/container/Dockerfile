@@ -5,6 +5,16 @@ RUN wget -O sirun.tar.gz https://github.com/DataDog/sirun/releases/download/v0.1
 	&& rm sirun.tar.gz \
 	&& mv sirun /usr/bin/sirun
 
+# wasm-pack runs wasm-opt on the built wasm, and downloads it from GitHub
+# releases when it is not already on PATH. The benchmark runners route
+# outbound traffic through the egress proxy, which blocks GitHub release
+# downloads, so pre-install the binaryen release wasm-pack pins (version_130).
+RUN wget -O binaryen.tar.gz https://github.com/WebAssembly/binaryen/releases/download/version_130/binaryen-version_130-x86_64-linux.tar.gz \
+	&& tar -xzf binaryen.tar.gz \
+	&& rm binaryen.tar.gz \
+	&& mv binaryen-version_130/bin/wasm-opt /usr/local/bin/wasm-opt \
+	&& rm -rf binaryen-version_130
+
 # nvm works much better with bash than sh
 SHELL ["/bin/bash", "--login", "-c"]
 
