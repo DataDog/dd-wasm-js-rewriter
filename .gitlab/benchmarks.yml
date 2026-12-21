@@ -9,7 +9,7 @@ variables:
   # Consumed by the benchmarks job below. To rebuild the image, run the manual
   # `build-benchmark-ci-images` job and repin to the tag it pushes
   # (dd-wasm-js-rewriter-<pipeline id>).
-  MICROBENCHMARKS_CI_IMAGE: registry.ddbuild.io/ci/benchmarking-platform:dd-wasm-js-rewriter-163232697
+  MICROBENCHMARKS_CI_IMAGE: registry.ddbuild.io/ci/benchmarking-platform:dd-wasm-js-rewriter-163243806
 
   # The per-pipeline suffix gives each build a unique tag. linux/amd64 only:
   # the sirun release the image installs is an amd64 binary.
