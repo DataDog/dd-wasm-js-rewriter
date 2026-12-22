@@ -17,9 +17,9 @@ fi
 source ~/.cargo/env
 
 # Clone your candidate release
-git clone --branch $CANDIDATE_BRANCH https://github.com/DataDog/dd-wasm-js-rewriter/ "$CANDIDATE_SRC" && \
-  cd "$CANDIDATE_SRC" && \
-  git checkout $CANDIDATE_COMMIT_SHA
+git clone --branch $CANDIDATE_BRANCH https://github.com/DataDog/dd-wasm-js-rewriter/ "$CANDIDATE_SRC"
+cd "$CANDIDATE_SRC"
+git checkout $CANDIDATE_COMMIT_SHA
 
 # Build candidate release
 npm install
@@ -42,9 +42,9 @@ if [ ! -z "$BASELINE_BRANCH" ]; then
   BASELINE_COMMIT_SHA=$(git merge-base origin/$BASELINE_BRANCH origin/$CANDIDATE_BRANCH)
 
   # Clone your baseline release
-  git clone --branch $BASELINE_BRANCH https://github.com/DataDog/dd-wasm-js-rewriter/ "$BASELINE_SRC" && \
-    cd "$BASELINE_SRC" && \
-    git checkout $BASELINE_COMMIT_SHA
+  git clone --branch $BASELINE_BRANCH https://github.com/DataDog/dd-wasm-js-rewriter/ "$BASELINE_SRC"
+  cd "$BASELINE_SRC"
+  git checkout $BASELINE_COMMIT_SHA
 
   # Build baseline release
   npm install
